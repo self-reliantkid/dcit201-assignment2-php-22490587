@@ -22,7 +22,8 @@ php index.php
 
 ### Question 2
 ```
-
+cd q2-inheritance
+php index.php
 ```
 
 ### Question 3
@@ -60,7 +61,18 @@ Change studentId: Cannot modify readonly property StudentRecord::$studentId
 
 ### Question 2
 ```
+Chocolate chip cookies (MUN-CCK-23431) - GHS 10.00 | Expires: 2027-10-30
+Beta Malt (BM-1245) - GHS 13.00 | Expires: 2026-12-17
+HP LaserJet (P1006-HP) - GHS 560.00 | Warranty: 24 months
+Samsung A14 (SMA14-56899) - GHS 1,850.00 | Warranty: 12 months | Storage: 128GB
 
+Cookie expired: false
+Malt expired: true
+10% Discount on phone: Samsung A14 (SMA14-56899) - GHS 1,665.00 | Warranty: 12 months | Storage: 128GB
+
+SmartPhone is a Product: true
+Parent of SmartPhone: ElectronicItem
+Parent of ElectronicItem: Product
 ```
 
 ### Question 3
@@ -84,6 +96,13 @@ Change studentId: Cannot modify readonly property StudentRecord::$studentId
 `$scores` is private because it doesn't need to be visible and should only change through `addScore()`.
 
 ### Question 2
+`SmartPhone` can use `$this->name` because `$name` was declared as `protected` in `Product` hence can be accessed in the class and all subclasses of it. However, `$sku` is `private` and can only be used in the class, so `SmartPhone` cannot access `$this->sku`.
+
+```
+PHP Fatal error:  Cannot override final method Product::getSku() 
+```
+
+`getSku()` is `final` and cannot be overridden in a subclass.
 
 ### Question 3
 
