@@ -34,7 +34,8 @@ php index.php
 
 ### Question 4
 ```
-
+cd q4-abstraction
+php index.php
 ```
 
 ---
@@ -88,7 +89,26 @@ Invalid number: Phone number is invalid
 
 ### Question 4
 ```
+name,lab1,lab2,assignment1,assignment2
+Ama,60,70,80,93
+Kofi,78,77,90,75
+Kojo,69,88,80,54
+Number of records: 3 | Generated on 2026-12-28
 
+
+# Grades
+
+| name | lab1 | lab2 | assignment1 | assignment2 |
+| --- | --- | --- | --- | --- |
+| Ama | 60 | 70 | 80 | 93 |
+| Kofi | 78 | 77 | 90 | 75 |
+| Kojo | 69 | 88 | 80 | 54 |
+
+Number of records: 3 | Generated on 2026-12-28
+
+Save report as CSV: output/csv-grades.csv
+Save report as Markdown: output/md-grades.md
+Error message: Cannot instantiate abstract class ReportExporter
 ```
 
 ---
@@ -116,7 +136,11 @@ PHP Fatal error:  Cannot override final method Product::getSku()
 To support a gift voucher, I will add a `GiftVoucher` class that implements `PaymentMethod` but maintain the `checkout()` function.
 
 ### Question 4
+`export()` is `final` because every report follows the same steps: header, rows, then footer. No subclass should be able to change that order. `formatHeader()` and `formatRow()` are `abstract` because each format writes them differently, so each exporter must provide its own version.
 
+- **Interface (`Exportable`):** says what an exporter must be able to do. `saveReport()` depends only on this, so it works with any exporter.
+- **Abstract class (`ReportExporter`):** holds what the exporters share, which is the title, the date, `export()` and the footer.
+- **Trait (`Timestampable`):** gives a class the reusable `stamp()` method without needing a parent class.
 ---
 
 ## Usage of AI tools
@@ -124,8 +148,10 @@ To support a gift voucher, I will add a `GiftVoucher` class that implements `Pay
 - To figure out constructor property promotion.
 - Understand the uses of `preg_match`.
 - To get syntax of a backed `enum`.
+- How to use a trait.
 
 ### Claude
 - To get sample drills to practice basic PHP concepts.
 - To review code and spot bugs.
 - To explain new PHP concepts.
+- To help write the README answers for Question 4.
