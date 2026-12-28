@@ -28,7 +28,8 @@ php index.php
 
 ### Question 3
 ```
-
+cd q3-polymorphism
+php index.php
 ```
 
 ### Question 4
@@ -77,7 +78,12 @@ Parent of ElectronicItem: Product
 
 ### Question 3
 ```
-
+Amount: GHS 200.00 | Method: Telecel: 0205679990 | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card - **** **** **** 9012 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer - Ecobank Ghana | Fee: GHS 3.50 | Total: GHS 203.50
+Total Fees: GHS 10.50
+Invalid number: Phone number is invalid
 ```
 
 ### Question 4
@@ -105,6 +111,9 @@ PHP Fatal error:  Cannot override final method Product::getSku()
 `getSku()` is `final` and cannot be overridden in a subclass.
 
 ### Question 3
+`checkout()` gives a new result each time because each object has its own `getName()` and `getFee()`.
+
+To support a gift voucher, I will add a `GiftVoucher` class that implements `PaymentMethod` but maintain the `checkout()` function.
 
 ### Question 4
 
@@ -114,6 +123,7 @@ PHP Fatal error:  Cannot override final method Product::getSku()
 ### AI Overview (from Google Search)
 - To figure out constructor property promotion.
 - Understand the uses of `preg_match`.
+- To get syntax of a backed `enum`.
 
 ### Claude
 - To get sample drills to practice basic PHP concepts.
